@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\PeminjamanController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,11 +16,6 @@ Route::get('/sapa', function () {
 
 Route::get('/tanggal', fn () => now()->translatedFormat('l, d F Y'));
 
-Route::get('/info', fn () => [
-    'aplikasi' => 'Perpustakaan Kampus',
-    'versi' => '1.0',
-    'framework' => 'Laravel 13',
-]);
 Route::get('/info', fn () => [
     'aplikasi' => 'Perpustakaan Kampus',
     'versi' => '1.0',
@@ -52,3 +51,22 @@ Route::get('/status/{status}', function (string $status) {
 })->whereIn('status', ['dipinjam', 'dikembalikan', 'terlambat']);
 
 Route::view('/layanan', 'layanan')->name('layanan');
+
+Route::get('/jurusan', [JurusanController::class, 'index']);
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
+
+Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
+Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
+Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
+
+Route::get('/', function () {
+    return redirect('/inner');
+});
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});

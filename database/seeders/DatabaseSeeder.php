@@ -2,24 +2,46 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Anggota;
+use App\Models\Buku;
+use App\Models\Peminjaman;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Data Anggota
+        $ani = Anggota::firstOrCreate(['nama' => 'Ani']);
+        $budi = Anggota::firstOrCreate(['nama' => 'Budi']);
+        $citra = Anggota::firstOrCreate(['nama' => 'Citra']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Data Buku
+        $buku1 = Buku::firstOrCreate([
+            'judul' => 'Pemrograman Web'
+        ]);
+
+        $buku2 = Buku::firstOrCreate([
+            'judul' => 'Basis Data'
+        ]);
+
+        // Data Peminjaman
+        Peminjaman::firstOrCreate([
+            'anggota_id' => $ani->id,
+            'buku_id' => $buku1->id,
+            'tanggal_pinjam' => '2026-12-01'
+        ]);
+
+        Peminjaman::firstOrCreate([
+            'anggota_id' => $ani->id,
+            'buku_id' => $buku2->id,
+            'tanggal_pinjam' => '2026-12-02'
+        ]);
+
+        Peminjaman::firstOrCreate([
+            'anggota_id' => $budi->id,
+            'buku_id' => $buku2->id,
+            'tanggal_pinjam' => '2026-12-03'
         ]);
     }
 }
